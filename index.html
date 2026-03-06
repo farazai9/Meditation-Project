@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Meditation Website </title>
+  <link href="style.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+  <div class="video">
+    <video autoplay muted loop id="bg-video">
+      <source src="C:\Users\mrizw\Desktop\Desktop recovery\Bright Champs all HTML projects\Meditation project\1448735-uhd_4096_2160_24fps (1) (1) (2) (1).mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="app">
+    <div id="focus-heading" class="focus-heading">
+      <h1>FOCUS ON BREATHING</h1>
+    </div>
+    <div class="focus">
+      <div>
+      </div>
+    </div>
+
+    <div id="focus-text" class="focus-text">
+      <h2>Inhale through your nose as the circle expands,<br />
+        hold your breath, <br /> and then exhale through your mouth as it contracts.</br>
+      Repeat this as needed.</h2>
+    </div>
+
+
+    <div class="audio">
+      <audio id="player" autoplay loop>
+        <source src="C:\Users\mrizw\Desktop\Desktop recovery\Bright Champs all HTML projects\Meditation project\relaxing-soft-piano-music-431679.mp3" type="audio/mpeg">
+      </audio>
+
+      <img src="pause.png" alt="pause" onclick="pause()">
+
+      <img src="rewind.png" alt="Down" onclick="down()">
+
+      <input type="range" min="1" max="100" value="100" id="VRange">
+
+      <img src="forward.png" alt="Up" onclick="up()">
+
+      <img src="play.png" alt="play" onclick="play()">
+      <script>
+        function down() {
+          // Decrease the volume of the 'player' element by 0.1 (10%)
+          document.getElementById('player').volume -= 0.1;
+          // Update the value of the 'VRange' range input to reflect the updated volume
+          document.getElementById('VRange').value = document.getElementById('player').volume * 100
+        }
+        function up() {
+          // Increase the volume of the 'player' element by 0.1 (10%)
+          document.getElementById('player').volume += 0.1;
+          // Update the value of the 'VRange' range input to reflect the updated volume
+          document.getElementById('VRange').value = document.getElementById('player').volume * 100
+        }
+        function play() {
+          // Play the media player element with the ID 'player'
+          document.getElementById('player').play();
+        }
+        function pause() {// pause the media player element with the ID 'player'
+          document.getElementById('player').pause()
+        }
+      </script>
+    </div>
+
+    <div class="video-button">
+      <img src="forest.avif" alt="forest" onclick="videoUrl('C:\Users\mrizw\Desktop\Desktop recovery\Bright Champs all HTML projects\Meditation project\1448735-uhd_4096_2160_24fps (1) (1) (2) (1).mp4','.:\Users\mrizw\Desktop\Desktop recovery\Bright Champs all HTML projects\Meditation project\relaxing-soft-piano-music-431679.mp3')">
+      <script>
+        function videoUrl(src_video, src_audio) {
+          // Update the source URL of the video element with ID 'bg-video'
+          document.getElementById('bg-video').src = src_video;
+          // Update the source URL of the audio element with ID 'player'
+          document.getElementById('player').src = src_audio;//set audio url
+        };
+      </script>
+      <img src="https://tse3.mm.bing.net/th/id/OIP.sBj0m4Sdwgk_Uk0h2AWI_gHaNK?w=1080&h=1920&rs=1&pid=ImgDetMain&o=7&rm=3" alt="garden" onclick="videoUrl('C:\Users\mrizw\Desktop\Desktop recovery\Bright Champs all HTML projects\Meditation project\1448735-uhd_4096_2160_24fps (1) (1) (2) (1).mp4','C:\Users\mrizw\Desktop\Desktop recovery\Bright Champs all HTML projects\Meditation project\relaxing-soft-piano-music-431679.mp3')">
+      <img src="https://th.bing.com/th/id/R.1af9ed39dbf3f34b716df6d6e2bcf690?rik=b5FgeBigTSfwAw&riu=http%3a%2f%2fwww.baltana.com%2ffiles%2fwallpapers-2%2fNature-HD-Photos-05013.jpg&ehk=xczlx0QqaQzN8N1exLpc9VOnZPf0B%2b5NsZDsmv1YoVE%3d&risl=&pid=ImgRaw&r=0.png" alt="Nature" onclick="videoUrl('C:\Users\mrizw\Desktop\Desktop recovery\Bright Champs all HTML projects\Meditation project\1448735-uhd_4096_2160_24fps (1) (1) (2) (1).mp4','C:\Users\mrizw\Desktop\Desktop recovery\Bright Champs all HTML projects\Meditation project\relaxing-soft-piano-music-431679.mp3')">
+    </div>
+  </div>
+
+</body>
+
+</html>
